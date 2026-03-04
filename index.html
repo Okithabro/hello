@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChromaWave – AI Color Restoration</title>
+  <meta name="description" content="Transform your black & white photos into stunning colorized images instantly with ChromaWave AI technology."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter','sans-serif'], space: ['Space Grotesk','sans-serif'] },
+          colors: {
+            brand: { 50:'#f0f4ff', 100:'#dde8ff', 400:'#818cf8', 500:'#6366f1', 600:'#4f46e5', 700:'#4338ca' },
+            accent: { 400:'#f472b6', 500:'#ec4899', 600:'#db2777' },
+            dark: { 900:'#080b15', 800:'#0d1123', 700:'#111827', 600:'#1a2236', 500:'#1e2940', 400:'#263044' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-dark-900 font-inter text-white min-h-screen overflow-x-hidden">
+
+  <!-- Animated Background -->
+  <div class="fixed inset-0 z-0 pointer-events-none">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 z-50 navbar-glass">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="15" stroke="url(#lg1)" stroke-width="2"/>
+            <path d="M8 16 Q12 8 16 16 Q20 24 24 16" stroke="url(#lg2)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#f472b6"/>
+              </linearGradient>
+              <linearGradient id="lg2" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#818cf8"/>
+                <stop offset="1" stop-color="#f472b6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="text-xl font-bold font-space bg-gradient-to-r from-brand-400 to-accent-400 bg-clip-text text-transparent">ChromaWave</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+        <a href="#features" class="hover:text-white transition-colors">Features</a>
+        <a href="#colorize" class="hover:text-white transition-colors">Colorize</a>
+        <a href="#gallery" class="hover:text-white transition-colors">Gallery</a>
+      </div>
+      <a href="#colorize" class="btn-primary text-sm px-5 py-2.5">Try Free</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative z-10 min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24">
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-brand-500/30 bg-brand-500/10 text-brand-400 text-sm mb-8 animate-fade-in">
+      <span class="w-2 h-2 rounded-full bg-brand-400 animate-pulse"></span>
+      AI-Powered Color Restoration
+    </div>
+    <h1 class="text-5xl md:text-7xl font-black font-space leading-tight mb-6 animate-slide-up">
+      Bring Your Photos<br/>
+      <span class="gradient-text">Back to Life</span>
+    </h1>
+    <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 animate-slide-up" style="animation-delay:0.1s">
+      Transform dull black &amp; white images into vibrant, lifelike colors using our advanced AI technology. Upload — colorize — amaze.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style="animation-delay:0.2s">
+      <a href="#colorize" class="btn-primary px-8 py-4 text-base font-semibold">
+        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        Colorize Now
+      </a>
+      <button class="btn-ghost px-8 py-4 text-base font-semibold" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+        View Gallery
+      </button>
+    </div>
+
+    <!-- Hero Image -->
+    <div class="relative mt-20 w-full max-w-4xl mx-auto animate-slide-up" style="animation-delay:0.3s">
+      <div class="hero-card rounded-2xl overflow-hidden shadow-2xl">
+        <img src="hero.png" alt="B&W to Color Example" class="w-full h-80 object-cover"/>
+        <div class="hero-label left-0">
+          <span class="text-xs font-semibold text-gray-300">BEFORE</span>
+        </div>
+        <div class="hero-label right-0">
+          <span class="text-xs font-semibold text-white">AFTER ✨</span>
+        </div>
+      </div>
+      <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 flex gap-6">
+        <div class="stat-badge">
+          <span class="text-brand-400 font-bold text-xl">50K+</span>
+          <span class="text-gray-400 text-xs">Photos Colorized</span>
+        </div>
+        <div class="stat-badge">
+          <span class="text-accent-400 font-bold text-xl">4.9★</span>
+          <span class="text-gray-400 text-xs">User Rating</span>
+        </div>
+        <div class="stat-badge">
+          <span class="text-emerald-400 font-bold text-xl">2s</span>
+          <span class="text-gray-400 text-xs">Avg Process Time</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="relative z-10 py-32 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-black font-space mb-4">Why <span class="gradient-text">ChromaWave</span>?</h2>
+        <p class="text-gray-400 text-lg">Powerful features to make every photo tell a color story</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="feature-card group">
+          <div class="feature-icon bg-brand-500/20 text-brand-400 group-hover:bg-brand-500/30">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold font-space mb-2">Instant Processing</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Advanced canvas-based algorithms process your image in real-time, right in your browser. No uploads to servers needed.</p>
+        </div>
+        <div class="feature-card group">
+          <div class="feature-icon bg-accent-500/20 text-accent-400 group-hover:bg-accent-500/30">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+          </div>
+          <h3 class="text-xl font-bold font-space mb-2">Multiple Palettes</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Choose from 8 handcrafted color palettes — Natural, Vintage, Warm Sunset, Ocean, Autumn, and more.</p>
+        </div>
+        <div class="feature-card group">
+          <div class="feature-icon bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/30">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          </div>
+          <h3 class="text-xl font-bold font-space mb-2">HD Download</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Download your colorized masterpiece in full resolution PNG format with a single click — completely free.</p>
+        </div>
+        <div class="feature-card group">
+          <div class="feature-icon bg-yellow-500/20 text-yellow-400 group-hover:bg-yellow-500/30">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold font-space mb-2">Before/After Slider</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Compare original and colorized versions with our interactive drag slider for a stunning reveal effect.</p>
+        </div>
+        <div class="feature-card group">
+          <div class="feature-icon bg-purple-500/20 text-purple-400 group-hover:bg-purple-500/30">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold font-space mb-2">100% Private</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">All processing happens locally in your browser. Your images never leave your device — total privacy guaranteed.</p>
+        </div>
+        <div class="feature-card group">
+          <div class="feature-icon bg-rose-500/20 text-rose-400 group-hover:bg-rose-500/30">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold font-space mb-2">Fine Controls</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">Adjust saturation, temperature, and intensity sliders to achieve your perfect custom colorization result.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Colorizer Tool -->
+  <section id="colorize" class="relative z-10 py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-black font-space mb-4">Start <span class="gradient-text">Colorizing</span></h2>
+        <p class="text-gray-400 text-lg">Upload your black &amp; white photo and watch the magic happen</p>
+      </div>
+
+      <div class="tool-container rounded-3xl p-6 md:p-10">
+        <!-- Upload Zone -->
+        <div id="upload-zone" class="upload-zone rounded-2xl p-12 text-center mb-8 cursor-pointer" onclick="document.getElementById('file-input').click()">
+          <input type="file" id="file-input" accept="image/*" class="hidden" onchange="handleFileUpload(event)"/>
+          <div id="upload-content">
+            <div class="upload-icon mx-auto mb-5">
+              <svg class="w-12 h-12 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold font-space mb-2">Drop your image here</h3>
+            <p class="text-gray-400 text-sm mb-4">or click to browse files</p>
+            <span class="text-xs text-gray-500 bg-dark-600 px-3 py-1 rounded-full">PNG, JPG, WEBP supported • Max 20MB</span>
+          </div>
+        </div>
+
+        <!-- Processing Area (hidden initially) -->
+        <div id="processing-area" class="hidden">
+          <!-- Settings Bar -->
+          <div class="settings-bar rounded-2xl p-6 mb-6">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <!-- Palette Selector -->
+              <div>
+                <label class="block text-xs font-medium text-gray-400 mb-3 uppercase tracking-wider">Color Palette</label>
+                <div class="grid grid-cols-4 gap-2" id="palette-selector">
+                  <button class="palette-btn active" data-palette="natural" title="Natural">
+                    <div class="palette-swatch" style="background:linear-gradient(135deg,#4a7c59,#87a96b,#c68642,#5b8db8)"></div>
+                    <span>Natural</span>
+                  </button>
+                  <button class="palette-btn" data-palette="vintage" title="Vintage">
+                    <div class="palette-swatch" style="background:linear-gradient(135deg,#c9a96e,#b5835a,#8b6346,#d4b483)"></div>
+                    <span>Vintage</span>
+                  </button>
+                  <button class="palette-btn" data-palette="warm" title="Warm">
+                    <div class="palette-swatch" style="background:linear-gradient(135deg,#ff6b35,#f7c59f,#ffe066,#e85d04)"></div>
+                    <span>Warm</span>
+                  </button>
+                  <button class="palette-btn" data-palette="ocean" title="Ocean">
+                    <div class="palette-swatch" style="background:linear-gradient(135deg,#0077b6,#00b4d8,#90e0ef,#023e8a)"></div>
+                    <span>Ocean</span>
+                  </button>
+                  <button class="palette-btn" data-palette="autumn" title="Autumn">
+                    <div class="palette-swatch" style="background:linear-gradient(135deg,#d62828,#f77f00,#fcbf49,#8b2500)"></div>
+                    <span>Autumn</span>
+                  </button>
+                  <button class="palette-btn" data-palette="forest" title="Forest">
+                    <div class="palette-swatch" style="background:linear-gradient(135deg,#1b4332,#40916c,#74c69d,#081c15)"></div>
+                    <span>Forest</span>
+                  </button>
+                  <button class="palette-btn" data-palette="dusk" title="Dusk">
+                    <div class="palette-swatch" style="background:linear-gradient(135deg,#6a0572,#c77dff,#e7a8ff,#240046)"></div>
+                    <span>Dusk</span>
+                  </button>
+                  <button class="palette-btn" data-palette="arctic" title="Arctic">
+                    <div class="palette-swatch" style="background:linear-gradient(135deg,#a8dadc,#e8f4f8,#457b9d,#1d3557)"></div>
+                    <span>Arctic</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Sliders -->
+              <div class="lg:col-span-3 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Intensity <span id="intensity-val" class="text-brand-400">75%</span></label>
+                  <input type="range" id="intensity" min="0" max="100" value="75" class="custom-slider w-full" oninput="updateSliderLabel('intensity','intensity-val','%'); applyColorization()"/>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Saturation <span id="saturation-val" class="text-brand-400">80%</span></label>
+                  <input type="range" id="saturation" min="0" max="200" value="80" class="custom-slider w-full" oninput="updateSliderLabel('saturation','saturation-val','%'); applyColorization()"/>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Temperature <span id="temperature-val" class="text-brand-400">0</span></label>
+                  <input type="range" id="temperature" min="-50" max="50" value="0" class="custom-slider w-full" oninput="updateSliderLabel('temperature','temperature-val',''); applyColorization()"/>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Contrast <span id="contrast-val" class="text-brand-400">100%</span></label>
+                  <input type="range" id="contrast" min="50" max="200" value="100" class="custom-slider w-full" oninput="updateSliderLabel('contrast','contrast-val','%'); applyColorization()"/>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Brightness <span id="brightness-val" class="text-brand-400">100%</span></label>
+                  <input type="range" id="brightness" min="50" max="150" value="100" class="custom-slider w-full" oninput="updateSliderLabel('brightness','brightness-val','%'); applyColorization()"/>
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Blend Mode</label>
+                  <select id="blend-mode" class="custom-select w-full" onchange="applyColorization()">
+                    <option value="soft">Soft Blend</option>
+                    <option value="hard">Hard Blend</option>
+                    <option value="luminosity">Luminosity</option>
+                    <option value="overlay">Overlay</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Canvas Views -->
+          <div class="relative mb-6">
+            <!-- Tab Switcher -->
+            <div class="flex gap-3 mb-4">
+              <button id="tab-split" class="view-tab active" onclick="setView('split')">⚡ Split View</button>
+              <button id="tab-original" class="view-tab" onclick="setView('original')">⬛ Original</button>
+              <button id="tab-colorized" class="view-tab" onclick="setView('colorized')">🎨 Colorized</button>
+            </div>
+
+            <!-- Split View -->
+            <div id="view-split" class="canvas-wrapper rounded-2xl overflow-hidden relative select-none">
+              <canvas id="canvas-original" class="absolute inset-0 w-full h-full object-contain"></canvas>
+              <canvas id="canvas-colorized" class="absolute inset-0 w-full h-full object-contain canvas-clip"></canvas>
+              <div class="slider-line" id="slider-line"></div>
+              <div class="slider-handle" id="slider-handle">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M8 5l-5 7 5 7M16 5l5 7-5 7" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+              </div>
+              <div class="canvas-label left-4">ORIGINAL</div>
+              <div class="canvas-label right-4">COLORIZED ✨</div>
+              <!-- Loading Overlay -->
+              <div id="loading-overlay" class="loading-overlay hidden">
+                <div class="loading-spinner"></div>
+                <p class="text-white font-space font-semibold mt-3">Colorizing...</p>
+              </div>
+            </div>
+
+            <!-- Single View -->
+            <div id="view-single" class="hidden canvas-wrapper rounded-2xl overflow-hidden">
+              <canvas id="canvas-single" class="w-full h-full object-contain"></canvas>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-4 justify-center">
+            <button onclick="downloadColorized()" class="btn-primary px-6 py-3 text-sm font-semibold flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+              Download HD
+            </button>
+            <button onclick="randomizePalette()" class="btn-ghost px-6 py-3 text-sm font-semibold flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              Randomize
+            </button>
+            <button onclick="resetAll()" class="btn-danger px-6 py-3 text-sm font-semibold flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              New Image
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="relative z-10 py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-black font-space mb-4">
+          <span class="gradient-text">Gallery</span> of Transformations
+        </h2>
+        <p class="text-gray-400 text-lg">See the stunning results our users have achieved</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="gallery-card group" id="gallery-natural">
+          <div class="gallery-inner">
+            <canvas id="demo-canvas-1" class="w-full rounded-xl mb-3" height="200"></canvas>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-space font-semibold text-gray-200">Natural – Portrait</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-brand-500/20 text-brand-400">Natural</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-card group" id="gallery-vintage">
+          <div class="gallery-inner">
+            <canvas id="demo-canvas-2" class="w-full rounded-xl mb-3" height="200"></canvas>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-space font-semibold text-gray-200">Vintage – Cityscape</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-accent-500/20 text-accent-400">Vintage</span>
+            </div>
+          </div>
+        </div>
+        <div class="gallery-card group" id="gallery-ocean">
+          <div class="gallery-inner">
+            <canvas id="demo-canvas-3" class="w-full rounded-xl mb-3" height="200"></canvas>
+            <div class="flex items-center justify-between">
+              <span class="text-sm font-space font-semibold text-gray-200">Ocean – Seascape</span>
+              <span class="text-xs px-2 py-1 rounded-full bg-blue-500/20 text-blue-400">Ocean</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-dark-600 py-10 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="text-lg font-bold font-space bg-gradient-to-r from-brand-400 to-accent-400 bg-clip-text text-transparent">ChromaWave</span>
+        <span class="text-gray-600">|</span>
+        <span class="text-gray-400 text-sm">AI Color Restoration</span>
+      </div>
+      <p class="text-gray-500 text-sm">© 2026 ChromaWave. All processing is done locally in your browser.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
